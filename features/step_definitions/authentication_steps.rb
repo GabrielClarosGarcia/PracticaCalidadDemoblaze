@@ -59,13 +59,13 @@ When('I attempt to sign up with empty credentials') do
   end
 end
 
-Then('I should see the required credentials alert') do
-  expected_message = 'Please fill out Username and Password.'
-
+Then('I should see the alert {string}') do |expected_message|
   unless @signup_alert == expected_message
     raise "Expected '#{expected_message}', but got '#{@signup_alert}'"
   end
+end
 
+Then('the signup form should remain open') do
   unless page.has_css?('#signInModal', visible: true)
     raise 'The signup form should remain open'
   end
