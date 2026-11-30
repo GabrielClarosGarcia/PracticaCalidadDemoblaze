@@ -65,3 +65,6 @@ Thumbs.db
 
 # Archivos de cobertura
 coverage/
+
+# Test screenshots
+screenshots/
