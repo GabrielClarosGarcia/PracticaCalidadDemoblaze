@@ -10,7 +10,7 @@ Capybara.configure do |config|
   config.run_server = false
 end
 
-# Compatibilidad temporal entre Capybara 3.40.0 y Chrome 158+
+# Temporary compatibility workaround between Capybara 3.40.0 and Chrome 158+
 module Chrome158StorageResetWorkaround
   private
 
@@ -41,7 +41,7 @@ module Chrome158StorageResetWorkaround
   end
 end
 
-# Aplicar solamente a la versión afectada
+# Apply only to the affected version
 if Gem.loaded_specs.fetch('capybara').version <= Gem::Version.new('3.40.0')
   Capybara::Selenium::Driver::ChromeDriver.prepend(
     Chrome158StorageResetWorkaround
