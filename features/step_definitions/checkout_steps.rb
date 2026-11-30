@@ -40,32 +40,58 @@ end
 
 
 
+Then('the checkout cart should contain only {string} priced at {int} USD') do |product, amount|
+  unless page.has_css?('#tbodyid tr', count: 1)
+    raise 'The cart should contain exactly one product'
+  end
 
-When('I complete the purchase with valid information') do
+  within('#tbodyid') do
+    unless page.has_css?('td', exact_text: product)
+      raise "Expected product: #{product}"
+    end
+
+    unless page.has_css?('td:nth-child(3)', exact_text: amount.to_s)
+      raise "Expected product price: #{amount} USD"
+    end
+  end
+
+  unless page.has_css?('#totalp', exact_text: amount.to_s)
+    raise "Expected cart total: #{amount} USD"
+  end
+end
+
+When('I complete the purchase with the following information') do |table|
+  data = table.rows_hash
+
   within('#orderModal') do
-    fill_in 'name', with: 'Test Customer'
-    fill_in 'country', with: 'Bolivia'
-    fill_in 'city', with: 'Cochabamba'
-    fill_in 'card', with: '4111111111111111'
-    fill_in 'month', with: '12'
-    fill_in 'year', with: '2028'
+    fill_in 'name', with: data.fetch('Name')
+    fill_in 'country', with: data.fetch('Country')
+    fill_in 'city', with: data.fetch('City')
+    fill_in 'card', with: data.fetch('Credit card')
+    fill_in 'month', with: data.fetch('Month')
+    fill_in 'year', with: data.fetch('Year')
 
     click_button 'Purchase'
   end
 end
 
-Then('I should see the purchase confirmation') do
+Then('I should see a purchase confirmation for {string} with a total of {int} USD') do |customer, amount|
   unless page.has_css?('h2', exact_text: 'Thank you for your purchase!')
     raise 'The purchase confirmation is not displayed'
   end
 
-  unless page.has_text?('Name: Test Customer')
-    raise 'The customer name is incorrect'
+  unless page.has_text?("Name: #{customer}")
+    raise "Expected customer: #{customer}"
   end
 
   unless page.has_text?(/Id:\s*\d+/)
     raise 'The purchase ID is not displayed'
   end
 
+  unless page.has_text?(/Amount:\s*#{amount}\s+USD\b/)
+    raise "Expected purchase amount: #{amount} USD"
+  end
+
   click_button 'OK'
 end
+
