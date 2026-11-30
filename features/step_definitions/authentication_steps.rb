@@ -41,3 +41,32 @@ Then('I should be logged out') do
     raise 'The username is still displayed'
   end
 end
+
+
+
+When('I attempt to sign up with empty credentials') do
+  page.current_window.maximize
+
+  find('#signin2').click
+
+  within('#signInModal') do
+    fill_in 'sign-username', with: ''
+    fill_in 'sign-password', with: ''
+
+    @signup_alert = accept_alert do
+      click_button 'Sign up'
+    end
+  end
+end
+
+Then('I should see the required credentials alert') do
+  expected_message = 'Please fill out Username and Password.'
+
+  unless @signup_alert == expected_message
+    raise "Expected '#{expected_message}', but got '#{@signup_alert}'"
+  end
+
+  unless page.has_css?('#signInModal', visible: true)
+    raise 'The signup form should remain open'
+  end
+end
