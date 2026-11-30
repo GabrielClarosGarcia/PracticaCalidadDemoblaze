@@ -22,3 +22,22 @@ Then('I should see my username in the navigation bar') do
     raise 'The logout option is not displayed'
   end
 end
+
+
+When('I log out') do
+  find('#logout2').click
+end
+
+Then('I should be logged out') do
+  unless page.has_css?('#login2', visible: true)
+    raise 'The login option is not displayed'
+  end
+
+  unless page.has_no_css?('#logout2', visible: true)
+    raise 'The logout option is still displayed'
+  end
+
+  unless page.has_no_css?('#nameofuser', visible: true)
+    raise 'The username is still displayed'
+  end
+end
