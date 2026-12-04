@@ -1,5 +1,12 @@
+
 When('I log in with a valid account') do
-  @username = ENV.fetch('DEMOBLAZE_USERNAME')
+  username = ENV.fetch('DEMOBLAZE_USERNAME')
+
+  step %(I log in with username "#{username}" and the configured password)
+end
+
+When('I log in with username {string} and the configured password') do |username|
+  @username = username
   password = ENV.fetch('DEMOBLAZE_PASSWORD')
 
   page.current_window.maximize
@@ -11,7 +18,10 @@ When('I log in with a valid account') do
     fill_in 'loginpassword', with: password
     click_button 'Log in'
   end
+
+  puts "Login submitted for: #{@username}"
 end
+
 
 Then('I should see my username in the navigation bar') do
   unless page.has_css?('#nameofuser', exact_text: "Welcome #{@username}")
