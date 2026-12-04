@@ -8,8 +8,7 @@ module SignupHelpers
   SIGNUP_MODAL = '#signInModal'
 
   def open_signup_modal
-    step 'I select the "Sign up" navigation option
-    '
+    step 'I select the "Sign up" navigation option'
     step 'a dialog titled "Sign up" should be displayed'
 
     unless page.has_css?(
@@ -115,6 +114,19 @@ Then('the sign-up alert should be {string}') do |expected_alert|
   end
 
   puts "Sign-up alert verified: #{@signup_alert}"
+end
+
+
+Then('the sign-up form should remain open') do
+  unless page.has_css?(
+    SignupHelpers::SIGNUP_MODAL + '.show',
+    visible: true,
+    wait: 5
+  )
+    raise 'The sign-up form should remain open after validation'
+  end
+
+  puts 'Sign-up form remains open successfully'
 end
 
 

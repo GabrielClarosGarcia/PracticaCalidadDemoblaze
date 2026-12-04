@@ -23,10 +23,16 @@ Feature: User registration
     Then the sign-up alert should be "<alert>"
 
     Examples:
-      | case              | username   | password      | alert                                   |
-      | Both fields empty |            |               | Please fill out Username and Password. |
-      | Missing username  |            | QA_Test_2026! | Please fill out Username and Password. |
-      | Missing password  | gabriel.qa |               | Please fill out Username and Password. |
+      | case             | username   | password      | alert                                   |
+      | Missing username |            | QA_Test_2026! | Please fill out Username and Password. |
+      | Missing password | gabriel.qa |               | Please fill out Username and Password. |
+
+  @smoke
+  Scenario: Reject registration when both credentials are empty
+    Given I am viewing the sign-up form
+    When I submit the sign-up form with username "" and password ""
+    Then the sign-up alert should be "Please fill out Username and Password."
+    And the sign-up form should remain open
 
   Scenario: Register a new user with valid credentials
     Given I am viewing the sign-up form
