@@ -7,6 +7,7 @@ end
 
 When('I open the Demoblaze homepage') do
   visit('/index.html')
+  page.current_window.resize_to(1366, 900)
 end
 
 Then('the page title should be {string}') do |expected_title|
