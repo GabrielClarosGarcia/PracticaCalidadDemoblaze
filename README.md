@@ -1,294 +1,153 @@
-# Automatización de Pruebas – Demoblaze
+# Automatización de Pruebas Web – Demoblaze
 
 ## 1. Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de una suite de pruebas automatizadas para la aplicación web [Demoblaze](https://www.demoblaze.com/), una tienda virtual de demostración que permite visualizar productos, navegar por categorías, gestionar un carrito de compras y realizar compras.
+Este proyecto consiste en el desarrollo de una suite de pruebas automatizadas para **Demoblaze**, una aplicación web de comercio electrónico que permite explorar productos, gestionar usuarios y realizar compras en línea.
 
-El objetivo principal es verificar el correcto funcionamiento de las funcionalidades principales de la aplicación mediante pruebas automatizadas, utilizando el enfoque **Behavior-Driven Development (BDD)** y el lenguaje Gherkin.
+El objetivo principal es verificar automáticamente el correcto funcionamiento de las funcionalidades de la aplicación, identificando posibles errores y comprobando que las operaciones respondan de acuerdo con los resultados esperados.
 
-Las pruebas simulan las acciones que realizaría un usuario real, verificando tanto los flujos exitosos como diferentes situaciones y comportamientos de la aplicación.
+Para ello, se implementó una solución basada en **Behavior-Driven Development (BDD)**, utilizando Cucumber y Gherkin para describir los comportamientos esperados, y Ruby, Capybara y Selenium WebDriver para ejecutar las pruebas sobre el navegador.
 
-## 2. Objetivos
+La automatización comprende funcionalidades de navegación, catálogo de productos, registro, inicio y cierre de sesión, carrito de compras, formularios y proceso de compra.
 
-- Automatizar las funcionalidades principales de Demoblaze.
-- Verificar la navegación y visualización del catálogo de productos.
-- Validar el funcionamiento del registro, inicio y cierre de sesión.
-- Comprobar las operaciones del carrito de compras.
-- Verificar los formularios de contacto y compra.
-- Validar los precios, cantidades y totales de los productos.
-- Implementar pruebas Smoke, funcionales y End-to-End.
-- Mejorar la mantenibilidad y reutilización del código mediante Page Object Model.
+## 2. ¿Qué hace el proyecto?
 
-## 3. Aplicación bajo prueba (AUT)
+La suite permite ejecutar pruebas automatizadas que verifican diferentes comportamientos de Demoblaze:
 
-| Característica | Descripción |
+- **Navegación:** comprueba la carga de la página principal, navegación entre secciones y funcionamiento de los elementos de la interfaz.
+- **Catálogo de productos:** verifica la visualización de categorías, productos, tarjetas, detalles y precios.
+- **Gestión de usuarios:** comprueba los formularios de registro, inicio de sesión y cierre de sesión, incluyendo validaciones.
+- **Carrito de compras:** verifica la incorporación y eliminación de productos, cálculo de totales y comportamiento del carrito.
+- **Proceso de compra:** comprueba los formularios, datos del cliente, importes y confirmación de las compras.
+- **Formularios y secciones informativas:** verifica el comportamiento de los formularios y las secciones de contacto e información de la aplicación.
+
+Además, cuenta con un conjunto de pruebas identificado mediante la etiqueta `@smoke`, que permite comprobar rápidamente las funcionalidades esenciales después de realizar cambios en la aplicación.
+
+## 3. Tecnologías y herramientas utilizadas
+
+| Tecnología / Herramienta | Aplicación |
 |---|---|
-| Aplicación | Demoblaze |
-| Tipo | Tienda virtual de demostración |
-| URL | https://www.demoblaze.com/ |
-| Plataforma | Aplicación web |
-| Tipo de pruebas | Automatización funcional y End-to-End |
+| Ruby 3.0.2 | Lenguaje de programación utilizado para implementar las pruebas. |
+| Cucumber 9.2.1 | Framework para ejecutar escenarios de pruebas BDD. |
+| Gherkin | Lenguaje utilizado para describir los escenarios. |
+| Capybara 3.40.0 | Interacción y validación de elementos de la aplicación web. |
+| Selenium WebDriver 4.x | Automatización del navegador. |
+| Google Chrome | Navegador utilizado para ejecutar las pruebas. |
+| Bundler 2.2.22 | Administración de dependencias del proyecto. |
+| Visual Studio Code | Entorno de desarrollo. |
+| Git y GitHub | Control de versiones y almacenamiento del repositorio. |
+| Trello | Organización, planificación y seguimiento de las actividades del equipo. |
 
-## 4. Tecnologías y herramientas utilizadas
+## 4. Organización del proyecto
 
-| Tecnología | Utilidad |
-|---|---|
-| Ruby 3.0.2 | Lenguaje de programación |
-| Cucumber 9.2.1 | Ejecución de escenarios BDD |
-| Gherkin | Descripción de escenarios de prueba |
-| Capybara 3.40.0 | Interacción y validación de elementos web |
-| Selenium WebDriver 4.x | Automatización del navegador |
-| Google Chrome | Navegador utilizado para las pruebas |
-| Bundler 2.2.22 | Gestión de dependencias |
-| Git y GitHub | Control de versiones y colaboración |
-| Visual Studio Code | Entorno de desarrollo |
-| Trello | Organización y seguimiento de tareas |
+El proyecto mantiene una estructura modular para facilitar el mantenimiento y la reutilización del código.
 
-## 5. Funcionalidades automatizadas
+- **features/:** contiene los archivos `.feature`, donde se describen las funcionalidades y escenarios utilizando Gherkin.
+- **features/step_definitions/:** contiene los archivos Ruby que implementan los pasos definidos en los escenarios.
+- **features/support/:** contiene la configuración del entorno y los Hooks necesarios para la ejecución.
+- **reports/:** almacena los reportes de ejecución.
+- **screenshots/:** almacena las capturas de pantalla generadas durante las pruebas.
 
-La suite contempla las siguientes áreas funcionales:
+La implementación utiliza técnicas como Background, Scenario Outline, tablas de datos, selectores CSS y XPath, Hooks y validaciones específicas. También se emplea una organización basada en Page Object Model (POM) para favorecer la reutilización y el mantenimiento del código.
 
-### 5.1 Página principal y navegación
-- Carga de la página principal.
-- Visualización de categorías y productos.
-- Navegación mediante el menú principal.
-- Navegación mediante los botones del navegador.
-- Funcionamiento del carrusel de imágenes.
-- Actualización de la página y conservación del catálogo.
+## 5. Requisitos previos
 
-### 5.2 Catálogo de productos
-- Filtrado por categorías: Phones, Laptops y Monitors.
-- Navegación entre páginas del catálogo.
-- Visualización de tarjetas de productos.
-- Verificación de nombres, precios y descripciones.
-- Visualización de detalles de los productos.
-
-### 5.3 Gestión de usuarios
-- Registro de usuarios.
-- Validación de campos obligatorios.
-- Inicio de sesión.
-- Cierre de sesión.
-- Validación de credenciales y mensajes de respuesta.
-
-### 5.4 Carrito de compras
-- Agregar productos al carrito.
-- Agregar varios productos diferentes.
-- Agregar productos duplicados.
-- Verificar nombres y precios.
-- Calcular el total de la compra.
-- Eliminar productos.
-- Verificar la persistencia del carrito después de actualizar la página.
-
-### 5.5 Formularios y proceso de compra
-- Visualización del formulario de contacto.
-- Validación del envío de mensajes.
-- Visualización del formulario Place Order.
-- Validación de campos y controles.
-- Verificación de información obligatoria.
-- Confirmación de compras.
-- Validación del importe y los datos de confirmación.
-
-### 5.6 Pruebas End-to-End
-Se implementan escenarios que verifican el proceso completo de compra, desde la selección de productos en el catálogo hasta su incorporación al carrito, validación del importe, llenado del formulario y confirmación de la compra.
-
-## 6. Estructura del proyecto
-
-La organización del repositorio sigue una separación de responsabilidades para facilitar el mantenimiento y la ampliación de las pruebas.
-
-```text
-PracticaCalidadDemoblaze/
-│
-├── features/
-│   ├── F001_homepage.feature
-│   ├── F002_product_categories.feature
-│   ├── ...
-│   │
-│   ├── step_definitions/
-│   │   ├── homepage_steps.rb
-│   │   ├── authentication_steps.rb
-│   │   ├── checkout_steps.rb
-│   │   ├── cart_steps.rb
-│   │   └── ...
-│   │
-│   └── support/
-│       ├── env.rb
-│       └── hooks.rb
-│
-├── reports/
-│   └── screenshots/
-│
-├── Gemfile
-├── Gemfile.lock
-├── Rakefile
-└── README.md
-```
-
-**Descripción de los componentes:**
-
-- **features/:** contiene los archivos `.feature`, donde se describen los escenarios mediante Gherkin.
-- **step_definitions/:** contiene las implementaciones Ruby que relacionan los pasos Given, When y Then con las acciones de automatización.
-- **support/:** contiene la configuración del entorno y los mecanismos de soporte para la ejecución.
-- **Page Objects:** encapsulan los localizadores y las operaciones de las páginas, facilitando la reutilización del código.
-- **reports/:** almacena evidencias de ejecución, como capturas de pantalla de escenarios fallidos.
-- **Gemfile:** define las dependencias del proyecto.
-- **Gemfile.lock:** registra las versiones de las dependencias instaladas.
-- **Rakefile:** permite organizar y ejecutar tareas del proyecto.
-- **README.md:** documenta el proyecto y sus instrucciones de ejecución.
-
-## 7. Instalación y configuración del entorno
-
-### 7.1 Requisitos previos
-
-Antes de ejecutar el proyecto se necesita:
+Antes de ejecutar el proyecto, se necesita:
 
 - Ruby 3.0.2.
 - Bundler 2.2.22.
 - Google Chrome instalado.
-- Git.
+- Visual Studio Code (recomendado).
 - Conexión a Internet.
-- Las dependencias especificadas en el Gemfile.
+- Dependencias del proyecto instaladas.
 
-### 7.2 Clonar el repositorio
+## 6. Instalación y configuración
 
-Clonar el repositorio desde GitHub y acceder a la carpeta del proyecto:
+Abrir la carpeta del proyecto en Visual Studio Code y acceder a una terminal desde el directorio raíz.
+
+Instalar las dependencias:
 
 ```bash
-cd PracticaCalidadDemoblaze
+bundle install
 ```
 
-### 7.3 Verificar las versiones
+Verificar las versiones:
 
 ```bash
 ruby -v
 bundle -v
 ```
 
-### 7.4 Instalar Bundler
+Una vez instaladas las dependencias, el entorno estará preparado para ejecutar las pruebas.
 
-Si todavía no se encuentra instalado:
+## 7. ¿Cómo ejecutar las pruebas?
 
-```bash
-gem install bundler -v 2.2.22
-```
+Todos los comandos siguientes deben ejecutarse desde la carpeta raíz del proyecto.
 
-### 7.5 Instalar las dependencias
-
-Desde la raíz del proyecto ejecutar:
-
-```bash
-bundle install
-```
-
-Este comando instala las gemas necesarias para ejecutar las pruebas automatizadas.
-
-## 8. Ejecución de las pruebas
-
-Todos los comandos deben ejecutarse desde la raíz del proyecto.
-
-### 8.1 Ejecutar toda la suite
+### Ejecutar todas las pruebas
 
 ```bash
 bundle exec cucumber --publish-quiet
 ```
 
-Ejecuta todos los escenarios automatizados disponibles.
+Este comando ejecuta todos los escenarios automatizados disponibles en el proyecto.
 
-### 8.2 Ejecutar únicamente el Smoke Test
+### Ejecutar únicamente el Smoke Test
 
 ```bash
 bundle exec cucumber --tags @smoke --publish-quiet
 ```
 
-Ejecuta únicamente los escenarios identificados con la etiqueta `@smoke`, que cubren funcionalidades esenciales de la aplicación.
+Ejecuta exclusivamente los escenarios identificados con la etiqueta `@smoke`, permitiendo verificar rápidamente las funcionalidades esenciales de la aplicación.
 
-### 8.3 Ejecutar una funcionalidad específica
-
-Ejemplo:
+### Ejecutar una funcionalidad específica
 
 ```bash
 bundle exec cucumber features/F014_checkout_purchase.feature --publish-quiet
 ```
 
-### 8.4 Ejecutar un escenario específico
+Permite ejecutar únicamente los escenarios contenidos en el archivo indicado.
 
-Se puede ejecutar un escenario indicando el archivo y el número de línea:
-
-```bash
-bundle exec cucumber features/F014_checkout_purchase.feature:29 --publish-quiet
-```
-
-### 8.5 Verificar los escenarios sin ejecutarlos
+### Validar los escenarios sin ejecutar el navegador
 
 ```bash
 bundle exec cucumber --dry-run --publish-quiet
 ```
 
-Permite revisar los escenarios detectados y su correspondencia con las definiciones de pasos sin realizar la interacción con el navegador.
+Permite comprobar la definición y asociación de los pasos sin realizar las interacciones con la aplicación.
 
-### 8.6 Generar un reporte de Smoke Test
+## 8. Reportes y evidencias
 
-Para guardar el resultado de la ejecución en un archivo:
+Durante la ejecución, Cucumber muestra los resultados de los escenarios y pasos, indicando cuáles fueron exitosos y cuáles presentaron errores.
+
+Para generar un reporte de ejecución en formato TXT:
 
 ```bash
-bundle exec cucumber --tags @smoke --format pretty --out smoke-report.txt --publish-quiet
+bundle exec cucumber --format pretty --out reports/test-report.txt --publish-quiet
 ```
 
-El archivo `smoke-report.txt` contendrá el resultado de la ejecución para su revisión y presentación como evidencia.
+Las capturas de pantalla generadas mediante los Hooks permiten respaldar la ejecución y facilitar el análisis de los escenarios que presentan fallos.
 
-## 9. Estrategias y técnicas de automatización
+Los reportes y evidencias se encuentran organizados en sus respectivas carpetas dentro del proyecto.
 
-Durante el desarrollo se aplican las siguientes técnicas:
+## 9. Consideraciones
 
-**BDD y Gherkin:** permiten describir el comportamiento esperado desde la perspectiva del usuario.
+- La aplicación Demoblaze debe estar disponible durante la ejecución.
+- Se requiere conexión a Internet.
+- Las pruebas utilizan información ficticia para realizar las operaciones.
+- Los resultados pueden variar si la aplicación modifica su interfaz o comportamiento.
+- Se recomienda ejecutar el Smoke Test después de realizar cambios importantes para comprobar que las funcionalidades esenciales continúan operativas.
 
-**Given-When-Then:** estructura los escenarios en contexto, acción y resultado esperado.
-
-**Background:** permite reutilizar pasos comunes de preparación dentro de una funcionalidad.
-
-**Scenario Outline:** permite ejecutar un mismo escenario con diferentes conjuntos de datos mediante tablas Examples.
-
-**Tablas de datos:** facilitan la validación de varios productos, campos y valores sin duplicar pasos.
-
-**Selectores CSS y XPath:** permiten localizar elementos específicos del DOM para realizar interacciones y verificaciones.
-
-**Validaciones rigurosas:** se comprueban nombres, precios, cantidades, mensajes, estados de formularios y resultados de las operaciones, evitando limitar las pruebas a verificar únicamente la existencia de elementos.
-
-**Page Object Model (POM):** separa las interacciones y localizadores de la lógica de los escenarios, favoreciendo la reutilización y el mantenimiento.
-
-**Hooks:** permiten ejecutar acciones durante el ciclo de vida de las pruebas, incluyendo la captura de evidencias cuando se producen fallos.
-
-## 10. Evidencias y resultados
-
-Los resultados de las ejecuciones se muestran en la terminal mediante Cucumber, indicando:
-
-- Cantidad de escenarios ejecutados.
-- Escenarios aprobados y fallidos.
-- Cantidad de pasos ejecutados.
-- Tiempo total de ejecución.
-
-Las capturas de pantalla generadas ante fallos se almacenan en:
-
-```text
-reports/screenshots/
-```
-
-Los reportes de ejecución deben conservarse como evidencia del funcionamiento de la suite y presentarse junto con la documentación del proyecto.
-
-## 11. Consideraciones
-
-- La aplicación Demoblaze debe estar disponible para realizar las pruebas.
-- Se requiere conexión a Internet durante la ejecución.
-- Los escenarios de autenticación utilizan una cuenta de prueba configurada por el equipo.
-- Los datos introducidos en los formularios de compra son datos ficticios para pruebas.
-- No se deben almacenar contraseñas reales ni información sensible dentro del repositorio.
-- Los resultados pueden variar si la aplicación bajo prueba modifica su interfaz o comportamiento.
-
-## 12. Equipo de trabajo
+## 10. Equipo de desarrollo
 
 Proyecto académico desarrollado en la asignatura de Gestión de Calidad de Sistemas.
 
-**Proyecto:** Automatización de pruebas funcionales de Demoblaze.
+**Aplicación bajo prueba:** Demoblaze.
 
 **Metodología:** Behavior-Driven Development (BDD).
 
-**Herramientas principales:** Ruby, Cucumber, Capybara y Selenium WebDriver.
+**Lenguaje:** Ruby.
+
+**Framework:** Cucumber.
+
+**Herramientas de automatización:** Capybara y Selenium WebDriver.
