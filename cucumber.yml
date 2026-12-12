@@ -1,0 +1,3 @@
+default: --publish-quiet --format pretty BROWSER=chrome HEADLESS=false
+headless: --publish-quiet --format progress BROWSER=chrome HEADLESS=true
+ci: --publish-quiet --format progress --retry 1 BROWSER=chrome HEADLESS=true

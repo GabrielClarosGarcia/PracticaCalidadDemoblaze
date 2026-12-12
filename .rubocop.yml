@@ -1,0 +1,54 @@
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'vendor/**/*'
+    - 'reports/**/*'
+    - 'screenshots/**/*'
+    - 'coverage/**/*'
+    # Temporary allowlist for legacy step definitions pending migration in US-003..US-006
+    - 'features/step_definitions/about_us_steps.rb'
+    - 'features/step_definitions/authentication_steps.rb'
+    - 'features/step_definitions/browser_navigation_steps.rb'
+    - 'features/step_definitions/carousel_steps.rb'
+    - 'features/step_definitions/cart_steps.rb'
+    - 'features/step_definitions/cart_validation_steps.rb'
+    - 'features/step_definitions/catalog_cards_steps.rb'
+    - 'features/step_definitions/catalog_refresh_steps.rb'
+    - 'features/step_definitions/categories_steps.rb'
+    - 'features/step_definitions/checkout_steps.rb'
+    - 'features/step_definitions/contact_form_steps.rb'
+    - 'features/step_definitions/homepage_steps.rb'
+    - 'features/step_definitions/login_steps.rb'
+    - 'features/step_definitions/main_navigation_steps.rb'
+    - 'features/step_definitions/pagination_steps.rb'
+    - 'features/step_definitions/purchase_steps.rb'
+    - 'features/step_definitions/signup_steps.rb'
+
+Metrics/CyclomaticComplexity:
+  Max: 3
+
+Metrics/PerceivedComplexity:
+  Max: 4
+
+Metrics/MethodLength:
+  Max: 15
+  Exclude:
+    - 'spec/**/*'
+
+Metrics/AbcSize:
+  Max: 20
+  Exclude:
+    - 'spec/**/*'
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - 'features/**/*'
+
+Layout/LineLength:
+  Max: 120
+
+Style/Documentation:
+  Enabled: false

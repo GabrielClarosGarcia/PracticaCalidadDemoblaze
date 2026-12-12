@@ -1,0 +1,4 @@
+base_url: "https://www.demoblaze.com"
+browser: "chrome"
+headless: false
+max_wait_time: 10
