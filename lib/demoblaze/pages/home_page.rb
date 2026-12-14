@@ -21,7 +21,12 @@ module Demoblaze
         @navigation_bar = navigation_bar
       end
 
-      def open = visit_path(HOME_PATH)
+      def open
+        visit_path(HOME_PATH)
+        catalog_visible?
+        self
+      end
+
       def catalog_visible? = @session.has_css?(CARD_SELECTOR, visible: true, wait: wait_timeout)
       def categories_visible?(names) = names.all? { |name| category_visible?(name) }
       def product_count?(count) = @session.has_css?(CARD_SELECTOR, count: count, visible: true, wait: wait_timeout)

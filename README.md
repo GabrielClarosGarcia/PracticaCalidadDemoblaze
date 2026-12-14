@@ -1,153 +1,93 @@
-# Automatización de Pruebas Web – Demoblaze
+# Automatización de Pruebas Web – Demoblaze (POM)
 
 ## 1. Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de una suite de pruebas automatizadas para **Demoblaze**, una aplicación web de comercio electrónico que permite explorar productos, gestionar usuarios y realizar compras en línea.
+Este proyecto implementa la suite de pruebas E2E automatizadas para **Demoblaze** utilizando **Behavior-Driven Development (BDD)** con **Cucumber / Gherkin** y una arquitectura **Page Object Model (POM)** modular sobre **Ruby 3.4**, **Capybara** y **Selenium WebDriver**.
 
-El objetivo principal es verificar automáticamente el correcto funcionamiento de las funcionalidades de la aplicación, identificando posibles errores y comprobando que las operaciones respondan de acuerdo con los resultados esperados.
+La automatización cubre navegación, catálogo de productos, registro, inicio y cierre de sesión, carrito de compras, formularios (`Contact`, `About us`), carrusel y flujo completo de compra (`23` features, `99` escenarios ejecutables), incluyendo un subconjunto etiquetado con `@smoke` para validación rápida.
 
-Para ello, se implementó una solución basada en **Behavior-Driven Development (BDD)**, utilizando Cucumber y Gherkin para describir los comportamientos esperados, y Ruby, Capybara y Selenium WebDriver para ejecutar las pruebas sobre el navegador.
-
-La automatización comprende funcionalidades de navegación, catálogo de productos, registro, inicio y cierre de sesión, carrito de compras, formularios y proceso de compra.
-
-## 2. ¿Qué hace el proyecto?
-
-La suite permite ejecutar pruebas automatizadas que verifican diferentes comportamientos de Demoblaze:
-
-- **Navegación:** comprueba la carga de la página principal, navegación entre secciones y funcionamiento de los elementos de la interfaz.
-- **Catálogo de productos:** verifica la visualización de categorías, productos, tarjetas, detalles y precios.
-- **Gestión de usuarios:** comprueba los formularios de registro, inicio de sesión y cierre de sesión, incluyendo validaciones.
-- **Carrito de compras:** verifica la incorporación y eliminación de productos, cálculo de totales y comportamiento del carrito.
-- **Proceso de compra:** comprueba los formularios, datos del cliente, importes y confirmación de las compras.
-- **Formularios y secciones informativas:** verifica el comportamiento de los formularios y las secciones de contacto e información de la aplicación.
-
-Además, cuenta con un conjunto de pruebas identificado mediante la etiqueta `@smoke`, que permite comprobar rápidamente las funcionalidades esenciales después de realizar cambios en la aplicación.
-
-## 3. Tecnologías y herramientas utilizadas
+## 2. Tecnologías y herramientas utilizadas
 
 | Tecnología / Herramienta | Aplicación |
 |---|---|
-| Ruby 3.0.2 | Lenguaje de programación utilizado para implementar las pruebas. |
-| Cucumber 9.2.1 | Framework para ejecutar escenarios de pruebas BDD. |
-| Gherkin | Lenguaje utilizado para describir los escenarios. |
-| Capybara 3.40.0 | Interacción y validación de elementos de la aplicación web. |
-| Selenium WebDriver 4.x | Automatización del navegador. |
-| Google Chrome | Navegador utilizado para ejecutar las pruebas. |
-| Bundler 2.2.22 | Administración de dependencias del proyecto. |
-| Visual Studio Code | Entorno de desarrollo. |
-| Git y GitHub | Control de versiones y almacenamiento del repositorio. |
-| Trello | Organización, planificación y seguimiento de las actividades del equipo. |
+| Ruby 3.4 + Bundler 4.x | Lenguaje y gestión de dependencias de la suite. |
+| Cucumber 9.2.1 + Gherkin | Ejecución de escenarios BDD y reportes `HTML` / `JSON`. |
+| Capybara 3.40.0 + Selenium WebDriver 4.x | Interacción y sincronización adaptativa (cero `sleep`). |
+| Google Chrome (headed / headless) | Navegador bajo prueba con perfiles en `cucumber.yml`. |
+| RSpec + SimpleCov (`>= 80%`) | Pruebas unitarias de `lib/` y *Architecture Fitness Functions*. |
+| RuboCop (`CC <= 3`) | Calidad estática y límite estricto de complejidad ciclomática. |
 
-## 4. Organización del proyecto
+## 3. Organización del proyecto (Page Object Model)
 
-El proyecto mantiene una estructura modular para facilitar el mantenimiento y la reutilización del código.
+- **`config/test_config.yml`:** Configuración externa (`base_url`, `browser`, `headless`, `default_max_wait_time`, sobrescribible vía variables de entorno).
+- **`lib/demoblaze/config/`:** `SuiteConfig` con carga y validación *Fail Fast*.
+- **`lib/demoblaze/pages/`:** `BasePage`, `HomePage`, `ProductPage`, `CartPage` y componentes reutilizables en `pages/components/` (`NavigationBar`, `LoginModal`, `SignUpModal`, `OrderModal`, `PurchaseConfirmationDialog`, `ContactModal`, `AboutUsModal`, `CarouselComponent`).
+- **`lib/demoblaze/support/`:** `DriverFactory`, `PageFactory`, `TestDataFactory` y `FailureReporter`.
+- **`lib/demoblaze/architecture/`:** `FitnessChecker` (reglas automáticas de frontera POM, cero `sleep`, cero selectores en `.feature`, cero Singletons/globales).
+- **`features/`:** Escenarios Gherkin (`.feature`), `step_definitions/` delegando únicamente al POM y `support/` (`env.rb`, `test_world.rb`, `hooks.rb`).
+- **`spec/`:** Pruebas unitarias (`spec/unit/`) y pruebas de arquitectura (`spec/architecture/fitness_spec.rb`).
+- **`bin/verify_quality_gates.sh`:** Compuerta ejecutable *Fail Fast* (`rubocop` + `rspec` + `cucumber --dry-run`).
+- **`reports/` (ignorado en Git):** Reportes `cucumber_report.html`, `cucumber_report.json` y capturas en `reports/screenshots/`.
 
-- **features/:** contiene los archivos `.feature`, donde se describen las funcionalidades y escenarios utilizando Gherkin.
-- **features/step_definitions/:** contiene los archivos Ruby que implementan los pasos definidos en los escenarios.
-- **features/support/:** contiene la configuración del entorno y los Hooks necesarios para la ejecución.
-- **reports/:** almacena los reportes de ejecución.
-- **screenshots/:** almacena las capturas de pantalla generadas durante las pruebas.
-
-La implementación utiliza técnicas como Background, Scenario Outline, tablas de datos, selectores CSS y XPath, Hooks y validaciones específicas. También se emplea una organización basada en Page Object Model (POM) para favorecer la reutilización y el mantenimiento del código.
-
-## 5. Requisitos previos
-
-Antes de ejecutar el proyecto, se necesita:
-
-- Ruby 3.0.2.
-- Bundler 2.2.22.
-- Google Chrome instalado.
-- Visual Studio Code (recomendado).
-- Conexión a Internet.
-- Dependencias del proyecto instaladas.
-
-## 6. Instalación y configuración
-
-Abrir la carpeta del proyecto en Visual Studio Code y acceder a una terminal desde el directorio raíz.
-
-Instalar las dependencias:
+## 4. Instalación
 
 ```bash
 bundle install
-```
-
-Verificar las versiones:
-
-```bash
 ruby -v
 bundle -v
 ```
 
-Una vez instaladas las dependencias, el entorno estará preparado para ejecutar las pruebas.
+## 5. Ejecución de pruebas y perfiles (`cucumber.yml`)
 
-## 7. ¿Cómo ejecutar las pruebas?
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-Todos los comandos siguientes deben ejecutarse desde la carpeta raíz del proyecto.
-
-### Ejecutar todas las pruebas
+### Suite completa en modo `headless` (`0` reintentos, recomendado local/CI)
 
 ```bash
-bundle exec cucumber --publish-quiet
+bundle exec cucumber -p headless
 ```
 
-Este comando ejecuta todos los escenarios automatizados disponibles en el proyecto.
-
-### Ejecutar únicamente el Smoke Test
+### Modo visible `default` (`headed`, `0` reintentos)
 
 ```bash
-bundle exec cucumber --tags @smoke --publish-quiet
+bundle exec cucumber -p default --tags @smoke
 ```
 
-Ejecuta exclusivamente los escenarios identificados con la etiqueta `@smoke`, permitiendo verificar rápidamente las funcionalidades esenciales de la aplicación.
-
-### Ejecutar una funcionalidad específica
+### Modo `ci` (`headless`, `--retry 1`, reportes `HTML` + `JSON`)
 
 ```bash
-bundle exec cucumber features/F014_checkout_purchase.feature --publish-quiet
+bundle exec cucumber -p ci
 ```
 
-Permite ejecutar únicamente los escenarios contenidos en el archivo indicado.
-
-### Validar los escenarios sin ejecutar el navegador
+### Ejecutar una funcionalidad específica o validar sin navegador
 
 ```bash
-bundle exec cucumber --dry-run --publish-quiet
+bundle exec cucumber -p headless features/F014_checkout_purchase.feature
+bundle exec cucumber -p headless --dry-run
 ```
 
-Permite comprobar la definición y asociación de los pasos sin realizar las interacciones con la aplicación.
-
-## 8. Reportes y evidencias
-
-Durante la ejecución, Cucumber muestra los resultados de los escenarios y pasos, indicando cuáles fueron exitosos y cuáles presentaron errores.
-
-Para generar un reporte de ejecución en formato TXT:
+## 6. Compuerta de calidad (RuboCop + RSpec + SimpleCov + Fitness)
 
 ```bash
-bundle exec cucumber --format pretty --out reports/test-report.txt --publish-quiet
+./bin/verify_quality_gates.sh
 ```
 
-Las capturas de pantalla generadas mediante los Hooks permiten respaldar la ejecución y facilitar el análisis de los escenarios que presentan fallos.
+También pueden ejecutarse individualmente:
 
-Los reportes y evidencias se encuentran organizados en sus respectivas carpetas dentro del proyecto.
+```bash
+bundle exec rubocop
+bundle exec rspec
+```
 
-## 9. Consideraciones
+## 7. Reportes y evidencias de fallo
 
-- La aplicación Demoblaze debe estar disponible durante la ejecución.
-- Se requiere conexión a Internet.
-- Las pruebas utilizan información ficticia para realizar las operaciones.
-- Los resultados pueden variar si la aplicación modifica su interfaz o comportamiento.
-- Se recomienda ejecutar el Smoke Test después de realizar cambios importantes para comprobar que las funcionalidades esenciales continúan operativas.
+Cada ejecución genera automáticamente:
+- `reports/cucumber_report.html`: reporte visual con capturas PNG y contexto JSON embebidos ante fallos.
+- `reports/cucumber_report.json`: salida estructurada consumible por pipelines CI.
+- `reports/screenshots/<scenario>_<timestamp>.png`: capturas generadas automáticamente por `FailureReporter` cuando un escenario falla, acompañadas de un registro JSON estructurado (`timestamp`, `scenario_name`, `status`, `current_url`, `last_page_action`, `error_message`).
 
-## 10. Equipo de desarrollo
+## 8. Consideraciones
 
-Proyecto académico desarrollado en la asignatura de Gestión de Calidad de Sistemas.
-
-**Aplicación bajo prueba:** Demoblaze.
-
-**Metodología:** Behavior-Driven Development (BDD).
-
-**Lenguaje:** Ruby.
-
-**Framework:** Cucumber.
-
-**Herramientas de automatización:** Capybara y Selenium WebDriver.
+- Demoblaze (`https://www.demoblaze.com`) debe estar accesible y con conexión a Internet.
+- Las credenciales de cuenta de prueba (`TestAccountCredentials`) se declaran explícitamente en los escenarios `.feature` por requisito de trazabilidad académica.
+- `reports/` y `coverage/` están excluidos del control de versiones mediante `.gitignore`.
