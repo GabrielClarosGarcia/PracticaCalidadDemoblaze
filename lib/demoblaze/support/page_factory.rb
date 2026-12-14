@@ -2,6 +2,9 @@
 
 require_relative '../pages/base_page'
 require_relative '../pages/cart_page'
+require_relative '../pages/components/about_us_modal'
+require_relative '../pages/components/carousel_component'
+require_relative '../pages/components/contact_modal'
 require_relative '../pages/components/login_modal'
 require_relative '../pages/components/navigation_bar'
 require_relative '../pages/components/order_modal'
@@ -28,18 +31,13 @@ module Demoblaze
       def sign_up_modal = build(Pages::Components::SignUpModal)
       def order_modal = build(Pages::Components::OrderModal)
       def purchase_confirmation_dialog = build(Pages::Components::PurchaseConfirmationDialog)
+      def contact_modal = build(Pages::Components::ContactModal)
+      def about_us_modal = build(Pages::Components::AboutUsModal)
+      def carousel = build(Pages::Components::CarouselComponent)
 
-      def home_page
-        build_with_navbar(Pages::HomePage)
-      end
-
-      def product_page
-        build_with_navbar(Pages::ProductPage)
-      end
-
-      def cart_page
-        build_with_navbar(Pages::CartPage)
-      end
+      def home_page = build_with_navbar(Pages::HomePage)
+      def product_page = build_with_navbar(Pages::ProductPage)
+      def cart_page = build_with_navbar(Pages::CartPage)
 
       def build(page_class)
         @instances[page_class] ||= page_class.new(session: @session, config: @config)

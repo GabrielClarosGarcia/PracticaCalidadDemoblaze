@@ -7,10 +7,6 @@ AllCops:
     - 'reports/**/*'
     - 'screenshots/**/*'
     - 'coverage/**/*'
-    # Temporary allowlist for legacy step definitions pending migration in US-006
-    - 'features/step_definitions/about_us_steps.rb'
-    - 'features/step_definitions/carousel_steps.rb'
-    - 'features/step_definitions/contact_form_steps.rb'
 
 Metrics/CyclomaticComplexity:
   Max: 3

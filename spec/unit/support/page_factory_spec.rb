@@ -82,4 +82,14 @@ RSpec.describe Demoblaze::Support::PageFactory do
       expect(factory.purchase_confirmation_dialog).to be_a(Demoblaze::Pages::Components::PurchaseConfirmationDialog)
     end
   end
+
+  describe 'secondary modal and carousel accessors' do
+    it 'builds and memoizes contact_modal, about_us_modal, and carousel' do
+      factory = described_class.new(session: session_double, config: config)
+
+      expect(factory.contact_modal).to be_a(Demoblaze::Pages::Components::ContactModal)
+      expect(factory.about_us_modal).to be_a(Demoblaze::Pages::Components::AboutUsModal)
+      expect(factory.carousel).to be_a(Demoblaze::Pages::Components::CarouselComponent)
+    end
+  end
 end

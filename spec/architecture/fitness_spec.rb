@@ -9,16 +9,6 @@ RSpec.describe 'Architecture Fitness Functions' do
   let(:suite_root) { File.expand_path('../..', __dir__) }
   let(:checker) { Demoblaze::Architecture::FitnessChecker.new(root: suite_root) }
 
-  # Temporary allowlist strictly for legacy step definitions pending migration in US-006.
-  # Never permitted for lib/, spec/, features/support/, or any newly migrated file.
-  let(:legacy_step_allowlist) do
-    %w[
-      features/step_definitions/about_us_steps.rb
-      features/step_definitions/carousel_steps.rb
-      features/step_definitions/contact_form_steps.rb
-    ]
-  end
-
   describe 'synthetic rule enforcement (QA-06)' do
     it 'flags direct Capybara DOM calls in step definitions' do
       Dir.mktmpdir do |dir|
@@ -85,25 +75,17 @@ RSpec.describe 'Architecture Fitness Functions' do
     end
   end
 
-  describe 'live repository enforcement' do
-    it 'enforces POM boundary on migrated step definitions (REQ-04, NFR-05)' do
+  describe 'live repository enforcement (100% migrated, zero allowlist — QA-17)' do
+    it 'enforces POM boundary across 100% of step definitions (REQ-04, NFR-05)' do
       step_files = Dir.glob(File.join(suite_root, 'features/step_definitions/**/*.rb'))
-      violations = checker.scan_paths(
-        paths: step_files,
-        rule_name: :step_dom_boundary,
-        allowlist: legacy_step_allowlist
-      )
+      violations = checker.scan_paths(paths: step_files, rule_name: :step_dom_boundary)
 
       expect(violations).to be_empty, "POM boundary violations:\n#{violations.join("\n")}"
     end
 
-    it 'forbids raw sleep calls across lib and migrated features (NFR-02, NFR-05)' do
+    it 'forbids raw sleep calls across 100% of lib and features (NFR-02, NFR-05)' do
       ruby_files = Dir.glob(File.join(suite_root, '{lib,features}/**/*.rb'))
-      violations = checker.scan_paths(
-        paths: ruby_files,
-        rule_name: :no_sleep,
-        allowlist: legacy_step_allowlist
-      )
+      violations = checker.scan_paths(paths: ruby_files, rule_name: :no_sleep)
 
       expect(violations).to be_empty, "Forbidden sleep calls:\n#{violations.join("\n")}"
     end
@@ -115,7 +97,7 @@ RSpec.describe 'Architecture Fitness Functions' do
       expect(violations).to be_empty, "Selector leaks in features:\n#{violations.join("\n")}"
     end
 
-    it 'forbids Singletons and global variables across lib and features (NFR-05)' do
+    it 'forbids Singletons and global variables across 100% of lib and features (NFR-05)' do
       ruby_files = Dir.glob(File.join(suite_root, '{lib,features}/**/*.rb'))
       violations = checker.scan_paths(paths: ruby_files, rule_name: :no_singletons_or_globals)
 

@@ -1,4 +1,3 @@
-
 # language: en
 
 @F009 @contact @functional
@@ -19,9 +18,9 @@ Feature: Contact form
 
   Scenario: Send a message with valid contact information
     When I fill in the contact form with:
-      | Field   | Value                                              |
-      | Email   | qa.automation@example.com                          |
-      | Name    | QA Automation                                      |
+      | Field   | Value                                                |
+      | Email   | qa.automation@example.com                            |
+      | Name    | QA Automation                                        |
       | Message | I would like to request information about a product. |
     And I send the contact message
     Then the contact form should display the alert "Thanks for the message!!"
@@ -39,10 +38,11 @@ Feature: Contact form
       | Missing name     | qa.automation@example.com |            | Test contact message |
       | Missing message  | qa.automation@example.com | Gabriel QA |                      |
 
-  Scenario: Close the contact form using the header close control
-    When I close the contact form using the header control
+  Scenario Outline: Close the contact form using the available close controls
+    When I close the contact form using the "<control>"
     Then the contact form should be closed
 
-  Scenario: Close the contact form using the footer Close button
-    When I close the contact form using the footer control
-    Then the contact form should be closed
+    Examples:
+      | control              |
+      | header close control |
+      | footer Close button  |
