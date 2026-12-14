@@ -6,7 +6,6 @@ module Demoblaze
   module Pages
     class HomePage < BasePage
       HOME_PATH = '/index.html'
-      CART_PATH = '/cart.html'
       CATEGORY_SELECTOR = '#itemc'
       CARD_SELECTOR = '#tbodyid .card'
       CARD_TITLE_SELECTOR = '#tbodyid .card-title'
@@ -29,8 +28,6 @@ module Demoblaze
       def product_visible?(name) = @session.has_css?(CARD_TITLE_SELECTOR, text: name, visible: true, wait: wait_timeout)
       def go_to_next_page = @session.find('#next2', visible: true).click
       def go_to_previous_page = @session.find('#prev2', visible: true).click
-      def cart_view_visible? = on_path?(CART_PATH) && place_order_button_visible?
-      def cart_sections_visible?(sections) = sections.all? { |section| cart_section_visible?(section) }
 
       def select_category(category_name)
         normalized = require_non_blank(category_name, 'category_name')
@@ -108,14 +105,6 @@ module Demoblaze
 
       def valid_price?(price)
         price.match?(PRICE_FORMAT) && price.delete('$').to_f.positive?
-      end
-
-      def place_order_button_visible?
-        @session.has_css?('button', text: 'Place Order', exact_text: true, visible: true, wait: wait_timeout)
-      end
-
-      def cart_section_visible?(section)
-        @session.has_css?('h2', text: section, exact_text: true, visible: true, wait: wait_timeout)
       end
     end
   end

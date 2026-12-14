@@ -9,17 +9,13 @@ RSpec.describe 'Architecture Fitness Functions' do
   let(:suite_root) { File.expand_path('../..', __dir__) }
   let(:checker) { Demoblaze::Architecture::FitnessChecker.new(root: suite_root) }
 
-  # Temporary allowlist strictly for legacy step definitions pending migration in US-003..US-006.
+  # Temporary allowlist strictly for legacy step definitions pending migration in US-006.
   # Never permitted for lib/, spec/, features/support/, or any newly migrated file.
   let(:legacy_step_allowlist) do
     %w[
       features/step_definitions/about_us_steps.rb
       features/step_definitions/carousel_steps.rb
-      features/step_definitions/cart_steps.rb
-      features/step_definitions/cart_validation_steps.rb
-      features/step_definitions/checkout_steps.rb
       features/step_definitions/contact_form_steps.rb
-      features/step_definitions/purchase_steps.rb
     ]
   end
 

@@ -169,23 +169,5 @@ RSpec.describe Demoblaze::Pages::HomePage do
     it 'fails fast when open_product receives blank name' do
       expect { home_page.open_product(' ') }.to raise_error(ArgumentError, /product_name/i)
     end
-
-    it 'verifies cart landing page and sections' do
-      allow(session_double).to receive(:has_current_path?)
-        .with('/cart.html', ignore_query: true, wait: 8.0)
-        .and_return(true)
-      allow(session_double).to receive(:has_css?)
-        .with('button', text: 'Place Order', exact_text: true, visible: true, wait: 8.0)
-        .and_return(true)
-      allow(session_double).to receive(:has_css?)
-        .with('h2', text: 'Products', exact_text: true, visible: true, wait: 8.0)
-        .and_return(true)
-      allow(session_double).to receive(:has_css?)
-        .with('h2', text: 'Total', exact_text: true, visible: true, wait: 8.0)
-        .and_return(true)
-
-      expect(home_page.cart_view_visible?).to be(true)
-      expect(home_page.cart_sections_visible?(%w[Products Total])).to be(true)
-    end
   end
 end

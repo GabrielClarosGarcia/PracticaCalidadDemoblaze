@@ -71,4 +71,15 @@ RSpec.describe Demoblaze::Support::PageFactory do
       expect(factory.product_page.navigation_bar).to equal(factory.navigation_bar)
     end
   end
+
+  describe 'cart and checkout accessors' do
+    it 'builds and memoizes cart_page, order_modal, and purchase_confirmation_dialog' do
+      factory = described_class.new(session: session_double, config: config)
+
+      expect(factory.cart_page).to be_a(Demoblaze::Pages::CartPage)
+      expect(factory.cart_page.navigation_bar).to equal(factory.navigation_bar)
+      expect(factory.order_modal).to be_a(Demoblaze::Pages::Components::OrderModal)
+      expect(factory.purchase_confirmation_dialog).to be_a(Demoblaze::Pages::Components::PurchaseConfirmationDialog)
+    end
+  end
 end

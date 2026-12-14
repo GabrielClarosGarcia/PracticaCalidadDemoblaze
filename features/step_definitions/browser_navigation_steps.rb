@@ -18,7 +18,7 @@ end
 Given('I am viewing the homepage after returning from the shopping cart') do
   record_action('BrowserNavigation#return_from_cart')
   page_factory.navigation_bar.select_option('Cart')
-  expect(page_factory.home_page.cart_view_visible?).to be(true)
+  expect(page_factory.cart_page.loaded?).to be(true)
   page_factory.base_page.go_back
   expect(page_factory.base_page.on_path?('/index.html')).to be(true)
   expect(page_factory.home_page.product_visible?('Samsung galaxy s6')).to be(true)

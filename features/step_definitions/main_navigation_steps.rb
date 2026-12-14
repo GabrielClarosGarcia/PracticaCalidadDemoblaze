@@ -6,20 +6,20 @@ When('I select the {string} navigation option') do |option|
 end
 
 Then('the shopping cart page should be displayed') do
-  record_action('HomePage#cart_view_visible?')
-  expect(page_factory.home_page.cart_view_visible?).to be(true)
+  record_action('CartPage#loaded?')
+  expect(page_factory.cart_page.loaded?).to be(true)
 end
 
 Then('the following shopping cart sections should be displayed:') do |table|
   sections = table.hashes.map { |row| row.fetch('Section') }
-  record_action("HomePage#cart_sections_visible?(#{sections.join(', ')})")
-  expect(page_factory.home_page.cart_sections_visible?(sections)).to be(true)
+  record_action("CartPage#sections_visible?(#{sections.join(', ')})")
+  expect(page_factory.cart_page.sections_visible?(sections)).to be(true)
 end
 
 Given('I am viewing the shopping cart page') do
   record_action("NavigationBar#select_option('Cart')")
   page_factory.navigation_bar.select_option('Cart')
-  expect(page_factory.home_page.cart_view_visible?).to be(true)
+  expect(page_factory.cart_page.loaded?).to be(true)
 end
 
 When('I return to the homepage using {string}') do |navigation|

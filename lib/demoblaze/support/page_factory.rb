@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 
 require_relative '../pages/base_page'
+require_relative '../pages/cart_page'
 require_relative '../pages/components/login_modal'
 require_relative '../pages/components/navigation_bar'
+require_relative '../pages/components/order_modal'
+require_relative '../pages/components/purchase_confirmation_dialog'
 require_relative '../pages/components/sign_up_modal'
 require_relative '../pages/home_page'
 require_relative '../pages/product_page'
@@ -19,40 +22,37 @@ module Demoblaze
         @instances = {}
       end
 
-      def base_page
-        build(Pages::BasePage)
-      end
-
-      def navigation_bar
-        build(Pages::Components::NavigationBar)
-      end
-
-      def login_modal
-        build(Pages::Components::LoginModal)
-      end
-
-      def sign_up_modal
-        build(Pages::Components::SignUpModal)
-      end
+      def base_page = build(Pages::BasePage)
+      def navigation_bar = build(Pages::Components::NavigationBar)
+      def login_modal = build(Pages::Components::LoginModal)
+      def sign_up_modal = build(Pages::Components::SignUpModal)
+      def order_modal = build(Pages::Components::OrderModal)
+      def purchase_confirmation_dialog = build(Pages::Components::PurchaseConfirmationDialog)
 
       def home_page
-        @instances[Pages::HomePage] ||= Pages::HomePage.new(
-          session: @session,
-          config: @config,
-          navigation_bar: navigation_bar
-        )
+        build_with_navbar(Pages::HomePage)
       end
 
       def product_page
-        @instances[Pages::ProductPage] ||= Pages::ProductPage.new(
-          session: @session,
-          config: @config,
-          navigation_bar: navigation_bar
-        )
+        build_with_navbar(Pages::ProductPage)
+      end
+
+      def cart_page
+        build_with_navbar(Pages::CartPage)
       end
 
       def build(page_class)
         @instances[page_class] ||= page_class.new(session: @session, config: @config)
+      end
+
+      private
+
+      def build_with_navbar(page_class)
+        @instances[page_class] ||= page_class.new(
+          session: @session,
+          config: @config,
+          navigation_bar: navigation_bar
+        )
       end
     end
   end
