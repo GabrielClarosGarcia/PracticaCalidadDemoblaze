@@ -14,7 +14,6 @@ RSpec.describe 'Architecture Fitness Functions' do
   let(:legacy_step_allowlist) do
     %w[
       features/step_definitions/about_us_steps.rb
-      features/step_definitions/authentication_steps.rb
       features/step_definitions/browser_navigation_steps.rb
       features/step_definitions/carousel_steps.rb
       features/step_definitions/cart_steps.rb
@@ -25,11 +24,9 @@ RSpec.describe 'Architecture Fitness Functions' do
       features/step_definitions/checkout_steps.rb
       features/step_definitions/contact_form_steps.rb
       features/step_definitions/homepage_steps.rb
-      features/step_definitions/login_steps.rb
       features/step_definitions/main_navigation_steps.rb
       features/step_definitions/pagination_steps.rb
       features/step_definitions/purchase_steps.rb
-      features/step_definitions/signup_steps.rb
     ]
   end
 

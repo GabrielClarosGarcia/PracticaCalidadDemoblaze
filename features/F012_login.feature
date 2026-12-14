@@ -1,4 +1,3 @@
-
 # language: en
 
 @F012 @login @functional
@@ -23,7 +22,7 @@ Feature: User login
     Then the login alert should be "<alert>"
 
     Examples:
-      | case              | username   | password      | alert                                   |
+      | case              | username   | password      | alert                                  |
       | Both fields empty |            |               | Please fill out Username and Password. |
       | Missing username  |            | QA_Test_2026! | Please fill out Username and Password. |
       | Missing password  | gabriel.qa |               | Please fill out Username and Password. |
@@ -35,10 +34,10 @@ Feature: User login
 
   Scenario: Reject login with an incorrect password
     Given I am viewing the login form
-    When I submit the login form with the configured username and an incorrect password
+    When I submit the login form with username "pruebaGrupo1" and password "Invalid_QA_Password_2026!"
     Then the login alert should be "Wrong password."
 
   @smoke
   Scenario: Log in successfully with valid credentials
-    When I log in with the username and password configured for the test account
+    When I log in with username "pruebaGrupo1" and password "123456789"
     Then I should see my username in the navigation bar

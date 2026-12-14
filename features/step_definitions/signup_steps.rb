@@ -1,168 +1,58 @@
-
 # frozen_string_literal: true
 
-require 'securerandom'
-
-module SignupHelpers
-
-  SIGNUP_MODAL = '#signInModal'
-
-  def open_signup_modal
-    step 'I select the "Sign up" navigation option'
-    step 'a dialog titled "Sign up" should be displayed'
-
-    unless page.has_css?(
-      SIGNUP_MODAL + '.show',
-      visible: true,
-      wait: 10
-    )
-      raise 'The sign-up modal did not open'
-    end
-  end
-
-  def ensure_signup_modal_open
-    return if page.has_css?(
-      SIGNUP_MODAL + '.show',
-      visible: true,
-      wait: 2
-    )
-
-    open_signup_modal
-  end
-
-  def submit_signup_form(username, password)
-    page.accept_alert(wait: 10) do
-      within(SIGNUP_MODAL) do
-        fill_in 'sign-username', with: username
-        fill_in 'sign-password', with: password
-        click_button 'Sign up'
-      end
-    end
-  end
-
-  def generate_signup_username(base_username)
-    "#{base_username}_#{SecureRandom.hex(3)}"
-  end
-
-end
-
-World(SignupHelpers)
-
-
 Given('I am viewing the sign-up form') do
-  open_signup_modal
+  record_action('SignUpModal#open_from')
+  page_factory.sign_up_modal.open_from(page_factory.navigation_bar)
+  expect(page_factory.navigation_bar.dialog_visible?('Sign up')).to be(true)
 end
-
 
 Then('the sign-up form should display the username and password fields') do
-  within(SignupHelpers::SIGNUP_MODAL) do
-    unless page.has_css?('#sign-username', visible: true)
-      raise 'Username field is not displayed'
-    end
-
-    unless page.has_css?('#sign-password', visible: true)
-      raise 'Password field is not displayed'
-    end
-  end
-
-  puts 'Username and password fields verified'
+  record_action('SignUpModal#fields_visible?')
+  expect(page_factory.sign_up_modal.fields_visible?).to be(true)
 end
-
 
 Then('the sign-up button should be displayed') do
-  within(SignupHelpers::SIGNUP_MODAL) do
-    unless page.has_button?(
-      'Sign up',
-      exact: true,
-      visible: true
-    )
-      raise 'Sign-up button is not displayed'
-    end
-  end
-
-  puts 'Sign-up button verified'
+  record_action('SignUpModal#submit_button_visible?')
+  expect(page_factory.sign_up_modal.submit_button_visible?).to be(true)
 end
-
 
 When('I submit the sign-up form with username {string} and password {string}') do |username, password|
-
-  @signup_username = if username.strip.empty?
-                       ''
-                     else
-                       generate_signup_username(username)
-                     end
-
+  record_action('SignUpModal#submit_expecting_alert')
+  @signup_username = username.strip.empty? ? '' : test_data_factory.unique_username(prefix: username)
   @signup_password = password
-
-  @signup_alert = submit_signup_form(
-    @signup_username,
-    @signup_password
+  @signup_alert = page_factory.sign_up_modal.submit_expecting_alert(
+    username: @signup_username,
+    password: @signup_password
   )
-
-  puts "Username submitted: #{@signup_username.empty? ? '(empty)' : @signup_username}"
-  puts "Sign-up response: #{@signup_alert}"
 end
-
 
 Then('the sign-up alert should be {string}') do |expected_alert|
-
-  unless @signup_alert == expected_alert
-    raise(
-      "Expected alert: '#{expected_alert}', " \
-      "but received: '#{@signup_alert}'"
-    )
-  end
-
-  puts "Sign-up alert verified: #{@signup_alert}"
+  expect(@signup_alert).to eq(expected_alert)
 end
-
 
 Then('the sign-up form should remain open') do
-  unless page.has_css?(
-    SignupHelpers::SIGNUP_MODAL + '.show',
-    visible: true,
-    wait: 5
-  )
-    raise 'The sign-up form should remain open after validation'
-  end
-
-  puts 'Sign-up form remains open successfully'
+  record_action('SignUpModal#visible?')
+  expect(page_factory.sign_up_modal.visible?).to be(true)
 end
-
 
 Given('a registered account exists with username {string} and password {string}') do |username, password|
-
-  open_signup_modal
-
-  @signup_username = generate_signup_username(username)
+  record_action('SignUpModal#register_account')
+  page_factory.sign_up_modal.open_from(page_factory.navigation_bar)
+  @signup_username = test_data_factory.unique_username(prefix: username)
   @signup_password = password
-
-  @signup_alert = submit_signup_form(
-    @signup_username,
-    @signup_password
+  @signup_alert = page_factory.sign_up_modal.submit_expecting_alert(
+    username: @signup_username,
+    password: @signup_password
   )
-
-  unless @signup_alert == 'Sign up successful.'
-    raise(
-      "Could not create the test account. " \
-      "Received: #{@signup_alert}"
-    )
-  end
-
-  puts "Test account created: #{@signup_username}"
-
-  ensure_signup_modal_open
+  expect(@signup_alert).to eq('Sign up successful.')
+  page_factory.sign_up_modal.ensure_open_from(page_factory.navigation_bar)
 end
 
-
 When('I submit the same sign-up credentials again') do
-
-  ensure_signup_modal_open
-
-  @signup_alert = submit_signup_form(
-    @signup_username,
-    @signup_password
+  record_action('SignUpModal#submit_duplicate_credentials')
+  page_factory.sign_up_modal.ensure_open_from(page_factory.navigation_bar)
+  @signup_alert = page_factory.sign_up_modal.submit_expecting_alert(
+    username: @signup_username,
+    password: @signup_password
   )
-
-  puts "Duplicate registration response: #{@signup_alert}"
 end

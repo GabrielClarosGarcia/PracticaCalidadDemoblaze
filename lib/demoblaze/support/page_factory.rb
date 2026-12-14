@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require_relative '../pages/base_page'
+require_relative '../pages/components/login_modal'
+require_relative '../pages/components/navigation_bar'
+require_relative '../pages/components/sign_up_modal'
 
 module Demoblaze
   module Support
@@ -16,6 +19,18 @@ module Demoblaze
 
       def base_page
         build(Pages::BasePage)
+      end
+
+      def navigation_bar
+        build(Pages::Components::NavigationBar)
+      end
+
+      def login_modal
+        build(Pages::Components::LoginModal)
+      end
+
+      def sign_up_modal
+        build(Pages::Components::SignUpModal)
       end
 
       def build(page_class)

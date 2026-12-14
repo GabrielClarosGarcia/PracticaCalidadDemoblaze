@@ -49,4 +49,15 @@ RSpec.describe Demoblaze::Support::PageFactory do
       expect(factory.build(custom_page_class)).to equal(instance)
     end
   end
+
+  describe 'authentication component accessors' do
+    it 'builds and memoizes navigation_bar, login_modal, and sign_up_modal' do
+      factory = described_class.new(session: session_double, config: config)
+
+      expect(factory.navigation_bar).to be_a(Demoblaze::Pages::Components::NavigationBar)
+      expect(factory.navigation_bar).to equal(factory.navigation_bar)
+      expect(factory.login_modal).to be_a(Demoblaze::Pages::Components::LoginModal)
+      expect(factory.sign_up_modal).to be_a(Demoblaze::Pages::Components::SignUpModal)
+    end
+  end
 end
