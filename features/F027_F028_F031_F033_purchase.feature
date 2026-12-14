@@ -12,46 +12,30 @@ Feature: Order purchase, confirmation, amount verification, and post-purchase ca
     And the product catalog is displayed
 
   @F027 @TC014 @smoke
-  Scenario: Complete a purchase successfully with complete customer details
+  Scenario Outline: Complete a purchase successfully with valid customer details
     Given I have added the product "Samsung galaxy s6" to the cart
     And I am viewing the shopping cart page
     And I have opened the checkout form
     When I complete the checkout form with the following details:
-      | Field       | Value            |
-      | Name        | Test Customer    |
-      | Country     | Bolivia          |
-      | City        | Cochabamba       |
-      | Credit card | 4111111111111111 |
-      | Month       | 12               |
-      | Year        | 2028             |
+      | Field       | Value     |
+      | Name        | <name>    |
+      | Country     | <country> |
+      | City        | <city>    |
+      | Credit card | <card>    |
+      | Month       | <month>   |
+      | Year        | <year>    |
     Then the purchase confirmation dialog should be displayed with title "Thank you for your purchase!"
     And the purchase confirmation should display the following details:
-      | Field       | Value            |
-      | Name        | Test Customer    |
-      | Card Number | 4111111111111111 |
-      | Amount      | 360 USD          |
+      | Field       | Value   |
+      | Name        | <name>  |
+      | Card Number | <card>  |
+      | Amount      | 360 USD |
     And the purchase confirmation should display a valid purchase ID and date
 
-  @F027 @functional @observed_behavior
-  Scenario: Complete a purchase using only the mandatory Name and Credit card fields
-    Given I have added the product "Samsung galaxy s6" to the cart
-    And I am viewing the shopping cart page
-    And I have opened the checkout form
-    When I complete the checkout form with the following details:
-      | Field       | Value            |
-      | Name        | Minimal Customer |
-      | Country     |                  |
-      | City        |                  |
-      | Credit card | 5555444433332222 |
-      | Month       |                  |
-      | Year        |                  |
-    Then the purchase confirmation dialog should be displayed with title "Thank you for your purchase!"
-    And the purchase confirmation should display the following details:
-      | Field       | Value            |
-      | Name        | Minimal Customer |
-      | Card Number | 5555444433332222 |
-      | Amount      | 360 USD          |
-    And the purchase confirmation should display a valid purchase ID and date
+    Examples:
+      | case                  | name             | country | city       | card             | month | year |
+      | Complete details      | Test Customer    | Bolivia | Cochabamba | 4111111111111111 | 12    | 2028 |
+      | Mandatory fields only | Minimal Customer |         |            | 5555444433332222 |       |      |
 
   @F028 @functional
   Scenario: Display complete order details in the purchase confirmation dialog

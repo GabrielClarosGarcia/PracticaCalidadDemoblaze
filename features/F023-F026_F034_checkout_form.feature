@@ -19,7 +19,7 @@ Feature: Checkout order form
     Then a dialog titled "Place order" should be displayed
     And the checkout form should display the total "Total: 360"
 
-  @F024 @functional
+  @F024 @smoke @functional
   Scenario: Display all checkout form fields and controls
     When I open the checkout form
     Then a dialog titled "Place order" should be displayed

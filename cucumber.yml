@@ -1,0 +1,5 @@
+<% require 'fileutils'; FileUtils.mkdir_p('reports/screenshots') %>
+<% report_opts = '--format html --out reports/cucumber_report.html --format json --out reports/cucumber_report.json' %>
+default: --publish-quiet --format pretty <%= report_opts %> BROWSER=chrome HEADLESS=false
+headless: --publish-quiet --format progress <%= report_opts %> BROWSER=chrome HEADLESS=true
+ci: --publish-quiet --format progress --retry 1 <%= report_opts %> BROWSER=chrome HEADLESS=true
