@@ -60,4 +60,15 @@ RSpec.describe Demoblaze::Support::PageFactory do
       expect(factory.sign_up_modal).to be_a(Demoblaze::Pages::Components::SignUpModal)
     end
   end
+
+  describe 'catalog and product page accessors' do
+    it 'builds and memoizes home_page and product_page composing navigation_bar' do
+      factory = described_class.new(session: session_double, config: config)
+
+      expect(factory.home_page).to be_a(Demoblaze::Pages::HomePage)
+      expect(factory.home_page.navigation_bar).to equal(factory.navigation_bar)
+      expect(factory.product_page).to be_a(Demoblaze::Pages::ProductPage)
+      expect(factory.product_page.navigation_bar).to equal(factory.navigation_bar)
+    end
+  end
 end

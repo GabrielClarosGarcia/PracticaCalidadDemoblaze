@@ -94,4 +94,35 @@ RSpec.describe Demoblaze::Pages::Components::NavigationBar do
       expect(navbar.dialog_visible?('Log in')).to be(true)
     end
   end
+
+  describe 'store brand, options, and homepage navigation' do
+    it 'verifies store brand, navbar visibility, and option list' do
+      allow(session_double).to receive(:has_css?)
+        .with('#nava', text: 'PRODUCT STORE', exact_text: true, visible: true, wait: 8.0)
+        .and_return(true)
+      allow(session_double).to receive(:has_css?).with('#navbarExample', visible: true, wait: 8.0).and_return(true)
+      allow(session_double).to receive(:within).with('#navbarExample').and_yield
+      allow(session_double).to receive(:has_css?)
+        .with('a.nav-link', text: /\AHome(?:\s*\(current\))?\z/, visible: true, wait: 8.0)
+        .and_return(true)
+      allow(session_double).to receive(:has_css?)
+        .with('a.nav-link', text: /\ACart\z/, visible: true, wait: 8.0)
+        .and_return(true)
+
+      expect(navbar.store_brand_visible?('PRODUCT STORE')).to be(true)
+      expect(navbar.navigation_visible?).to be(true)
+      expect(navbar.options_visible?(%w[Home Cart])).to be(true)
+    end
+
+    it 'returns to homepage via PRODUCT STORE logo and fails fast on unknown trigger' do
+      brand_logo = double('BrandLogo')
+      allow(session_double).to receive(:find).with('#nava', visible: true).and_return(brand_logo)
+      allow(brand_logo).to receive(:click)
+
+      navbar.return_to_homepage('PRODUCT STORE')
+
+      expect(brand_logo).to have_received(:click)
+      expect { navbar.return_to_homepage('Unknown') }.to raise_error(ArgumentError, /navigation/i)
+    end
+  end
 end

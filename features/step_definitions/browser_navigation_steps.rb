@@ -1,92 +1,49 @@
-
 # frozen_string_literal: true
 
 When('I navigate back using the browser') do
-  page.go_back
+  record_action('BasePage#go_back')
+  page_factory.base_page.go_back
 end
 
 When('I navigate forward using the browser') do
-  page.go_forward
+  record_action('BasePage#go_forward')
+  page_factory.base_page.go_forward
 end
 
 Then('the browser should display the path {string}') do |expected_path|
-  unless page.has_current_path?(
-    expected_path,
-    ignore_query: true
-  )
-    raise "Expected path '#{expected_path}', " \
-          "but found '#{page.current_url}'"
-  end
-
-  puts "Browser path verified: #{page.current_url}"
+  record_action("BasePage#on_path?(#{expected_path})")
+  expect(page_factory.base_page.on_path?(expected_path)).to be(true)
 end
 
 Given('I am viewing the homepage after returning from the shopping cart') do
-  step 'I am viewing the shopping cart page'
-  step 'I navigate back using the browser'
-  step 'the browser should display the path "/index.html"'
-  step 'the product "Samsung galaxy s6" should be visible'
+  record_action('BrowserNavigation#return_from_cart')
+  page_factory.navigation_bar.select_option('Cart')
+  expect(page_factory.home_page.cart_view_visible?).to be(true)
+  page_factory.base_page.go_back
+  expect(page_factory.base_page.on_path?('/index.html')).to be(true)
+  expect(page_factory.home_page.product_visible?('Samsung galaxy s6')).to be(true)
 end
 
 Then('the product detail should display the name {string} and price {string}') do |product_name, expected_price|
-  unless page.has_css?(
-    '#tbodyid .name',
-    text: product_name,
-    exact_text: true,
-    visible: true
-  )
-    raise "Product name '#{product_name}' is not displayed"
-  end
-
-  price_pattern = /\A#{Regexp.escape(expected_price)}(?:\s*\*\s*includes tax)?\z/i
-
-  unless page.has_css?(
-    '#tbodyid .price-container',
-    text: price_pattern,
-    visible: true
-  )
-    actual_price = find('#tbodyid .price-container').text
-
-    raise "Expected price '#{expected_price}', " \
-          "but found '#{actual_price}'"
-  end
-
-  puts "Product verified: #{product_name} | #{expected_price}"
+  record_action("ProductPage#matches_details?(#{product_name}, #{expected_price})")
+  expect(page_factory.product_page.matches_details?(name: product_name, price: expected_price)).to be(true)
 end
 
-Given('I have visited the product {string} priced at {string} and returned to the homepage') do |product_name, expected_price|
-  find(
-    '#tbodyid .card-title a',
-    text: product_name,
-    exact_text: true,
-    visible: true
-  ).click
-
-  step 'the browser should display the path "/prod.html"'
-
-  step "the product detail should display the name " \
-       "\"#{product_name}\" and price \"#{expected_price}\""
-
-  @previous_product_url = page.current_url
-
-  page.go_back
-
-  step 'the browser should display the path "/index.html"'
-  step "the product \"#{product_name}\" should be visible"
+Given(
+  'I have visited the product {string} priced at {string} and returned to the homepage'
+) do |product_name, expected_price|
+  record_action("HomePage#open_product(#{product_name})")
+  page_factory.home_page.open_product(product_name)
+  expect(page_factory.base_page.on_path?('/prod.html')).to be(true)
+  expect(page_factory.product_page.matches_details?(name: product_name, price: expected_price)).to be(true)
+  @previous_product_url = page_factory.base_page.current_url
+  page_factory.base_page.go_back
+  expect(page_factory.base_page.on_path?('/index.html')).to be(true)
+  expect(page_factory.home_page.product_visible?(product_name)).to be(true)
 end
 
 Then('the previously visited product page should be restored') do
-  unless @previous_product_url
-    raise 'No previous product URL was recorded'
-  end
-
-  unless page.has_current_path?(
-    @previous_product_url,
-    url: true
-  )
-    raise "Expected product URL '#{@previous_product_url}', " \
-          "but found '#{page.current_url}'"
-  end
-
-  puts "Product URL restored: #{page.current_url}"
+  record_action("BasePage#on_url?(#{@previous_product_url})")
+  expect(@previous_product_url).not_to be_nil
+  expect(page_factory.base_page.on_url?(@previous_product_url)).to be(true)
 end

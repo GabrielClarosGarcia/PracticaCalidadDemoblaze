@@ -3,7 +3,8 @@
 module Demoblaze
   module Architecture
     class FitnessChecker
-      STEP_DOM_PATTERN = /\b(?:find|all|click_button|click_link|fill_in|visit|within)\b|\bpage\./
+      STEP_DOM_PATTERN =
+        /(?:^|[\s;(])(?:find|all|click_button|click_link|fill_in|visit|within)(?:\s*\(|\s+['":])|\bpage\.\w+/
       SLEEP_PATTERN = /(?:^|[\s;(])(?:Kernel\.)?sleep(?:\s*\(|\s+[\d\w]|\s*$)/
       GHERKIN_SELECTOR_PATTERN = %r{(?:^|\s)#[a-zA-Z][\w-]*|//[a-zA-Z]|(?:css|xpath)=}
       SINGLETON_OR_GLOBAL_PATTERN =

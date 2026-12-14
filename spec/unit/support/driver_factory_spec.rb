@@ -28,7 +28,13 @@ RSpec.describe Demoblaze::Support::DriverFactory do
       factory = described_class.new(capybara: capybara_stub)
       options = factory.build_chrome_options(headless: true)
 
-      expect(options.args).to include('--headless=new', '--disable-gpu', '--no-sandbox', '--window-size=1366,900')
+      expect(options.args).to include(
+        '--headless=new',
+        '--disable-gpu',
+        '--no-sandbox',
+        '--disable-dev-shm-usage',
+        '--window-size=1366,900'
+      )
     end
   end
 

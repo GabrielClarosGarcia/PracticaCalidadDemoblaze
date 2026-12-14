@@ -4,6 +4,8 @@ require_relative '../pages/base_page'
 require_relative '../pages/components/login_modal'
 require_relative '../pages/components/navigation_bar'
 require_relative '../pages/components/sign_up_modal'
+require_relative '../pages/home_page'
+require_relative '../pages/product_page'
 
 module Demoblaze
   module Support
@@ -31,6 +33,22 @@ module Demoblaze
 
       def sign_up_modal
         build(Pages::Components::SignUpModal)
+      end
+
+      def home_page
+        @instances[Pages::HomePage] ||= Pages::HomePage.new(
+          session: @session,
+          config: @config,
+          navigation_bar: navigation_bar
+        )
+      end
+
+      def product_page
+        @instances[Pages::ProductPage] ||= Pages::ProductPage.new(
+          session: @session,
+          config: @config,
+          navigation_bar: navigation_bar
+        )
       end
 
       def build(page_class)

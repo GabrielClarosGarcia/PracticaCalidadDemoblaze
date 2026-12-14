@@ -63,7 +63,7 @@ module Demoblaze
 
     class DriverFactory
       WINDOW_SIZE_ARG = '--window-size=1366,900'
-      HEADLESS_ARGS = %w[--headless=new --disable-gpu --no-sandbox].freeze
+      HEADLESS_ARGS = %w[--headless=new --disable-gpu --no-sandbox --disable-dev-shm-usage].freeze
       WORKAROUND_MAX_CAPYBARA = Gem::Version.new('3.40.0')
 
       def initialize(capybara: Capybara, options_class: Selenium::WebDriver::Chrome::Options)
